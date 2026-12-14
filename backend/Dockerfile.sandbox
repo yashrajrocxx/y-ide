@@ -1,0 +1,39 @@
+FROM ubuntu:22.04
+
+# Prevent interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Update and install dependencies: build-essential (gcc, g++, make), python3, venv, git, curl, ca-certificates
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    gcc \
+    g++ \
+    make \
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-dev \
+    curl \
+    git \
+    wget \
+    ca-certificates \
+    gnupg \
+    nano \
+    vim \
+    jq \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Node.js 20.x and npm via NodeSource
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get install -y nodejs && \
+    npm install -g npm@latest && \
+    rm -rf /var/lib/apt/lists/*
+
+# Create default workspace directory
+WORKDIR /workspace
+
+# Ensure /workspace has full permissions for any user mapping
+RUN chmod 777 /workspace
+
+# Persistent non-blocking command to keep container running alive
+CMD ["sleep", "infinity"]

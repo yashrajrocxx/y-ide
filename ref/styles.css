@@ -1,0 +1,46 @@
+/* Y-Research: Minimal styles that aren't covered by index.css or Tailwind */
+
+/* ChatGPT-style Professional Markdown Container */
+.markdown-container {
+  @apply w-full min-w-0 max-w-full break-words text-[16px] leading-[1.625];
+}
+
+.markdown-container pre {
+  @apply max-w-full overflow-x-auto whitespace-pre font-mono;
+  word-break: normal;
+}
+
+.markdown-container code {
+  @apply font-mono;
+}
+
+/* Table Styling */
+.markdown-table-wrapper {
+  @apply my-6 overflow-x-auto rounded-xl border border-white/10 bg-white/[0.02];
+}
+
+.markdown-table {
+  @apply w-full text-sm text-left border-collapse;
+}
+
+.markdown-table th {
+  @apply px-4 py-3 bg-white/[0.05] font-semibold text-slate-300 border-b border-white/10;
+}
+
+.markdown-table td {
+  @apply px-4 py-3 border-b border-white/5 text-slate-400;
+}
+
+.markdown-table tr:last-child td {
+  @apply border-none;
+}
+
+/* Refined Blockquote */
+.markdown-quote {
+  @apply relative my-6 pl-5 pr-4 py-1 border-l-[3px] border-slate-600 italic bg-transparent rounded-none font-normal text-slate-400;
+}
+
+/* Inline Code */
+.markdown-inline-code {
+  @apply px-1.5 py-0.5 rounded bg-white/10 text-emerald-400 font-mono text-[0.875em] border-none;
+}
